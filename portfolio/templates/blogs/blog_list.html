@@ -1,0 +1,128 @@
+{% extends "main_template.html" %}
+{% load static %}
+
+{% block content %}
+<section class="blogs ptb-100" id="blog">
+    <div class="container">
+        <h2 class="section-title">Recent Blogs</h2>
+
+        <div class="blogs-grid">
+            {% for blog in blogs %}
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <img src="{{ blog.cover_image.url }}" alt="{{ blog.title }}">
+                    </div>
+
+                    <div class="blog-info">
+                        <h3 class="blog-title">{{ blog.title }}</h3>
+                        <p class="blog-summary">{{ blog.summary|truncatechars:100 }}</p>
+
+                        <div class="blog-meta">
+                            <span class="meta-item">
+                                <i class="fa fa-calendar"></i> {{ blog.created_at|date:"F j, Y" }}
+                            </span>
+                            <span class="meta-item">
+                                <i class="fa fa-user"></i> {{ blog.author.first_name }} {{ blog.author.last_name }}
+                            </span>
+                            <span class="meta-item">
+                                <i class="fa fa-eye"></i> {{ blog.views }}
+                            </span>
+                        </div>
+
+                        <a href="" class="btn btn-outline">Read More</a>
+                    </div>
+                </div>
+            {% empty %}
+                <p>No blogs found.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ====== CSS جدید و مدرن ====== -->
+<style>
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+
+.blogs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.blog-card {
+    background: #212121;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.blog-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+}
+
+.blog-image img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.blog-card:hover .blog-image img {
+    transform: scale(1.05);
+}
+
+.blog-info {
+    padding: 20px;
+}
+
+.blog-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.blog-summary {
+    font-size: 0.85rem;
+    color: #aaa;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.blog-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: #ccc;
+    margin-bottom: 15px;
+}
+
+.blog-meta .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.blog-meta i {
+    color: #888;
+}
+
+.btn-outline {
+    display: inline-block;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    color: #fff;
+    border: 1px solid #fff;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background 0.3s, color 0.3s;
+}
+
+.btn-outline:hover {
+    background: #fff;
+    color: #212121;
+}
+</style>
+{% endblock content %}

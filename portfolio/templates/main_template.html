@@ -15,6 +15,7 @@
 </head>
 
 <body class="darkmode rtl">
+{% include "partials/header.html" %}
 {% block content %}{% endblock content %}
 </class=>
 <script src="{% static 'js/jquery.min.js' %}"></script>
@@ -37,5 +38,6 @@
     }
   })();
 </script>
-
+{% include "partials/footer.html" %}
+</body>
 </html>
